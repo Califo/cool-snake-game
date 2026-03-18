@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>炫酷贪吃蛇 | 网页版</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/nes.css/2.3.0/css/nes.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gamepad"></i> 炫酷贪吃蛇</h1>
+            <p class="subtitle">一个现代、炫酷的网页版贪吃蛇游戏</p>
+        </header>
+
+        <main>
+            <div class="game-area">
+                <div class="game-header">
+                    <div class="score-board">
+                        <div class="score-item">
+                            <span class="score-label">得分</span>
+                            <span id="score" class="score-value">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">最高分</span>
+                            <span id="high-score" class="score-value">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">等级</span>
+                            <span id="level" class="score-value">1</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">长度</span>
+                            <span id="length" class="score-value">3</span>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button id="start-btn" class="nes-btn is-primary">
+                            <i class="fas fa-play"></i> 开始游戏
+                        </button>
+                        <button id="pause-btn" class="nes-btn is-warning">
+                            <i class="fas fa-pause"></i> 暂停
+                        </button>
+                        <button id="reset-btn" class="nes-btn is-error">
+                            <i class="fas fa-redo"></i> 重新开始
+                        </button>
+                    </div>
+                </div>
+
+                <div class="game-container">
+                    <canvas id="game-canvas" width="600" height="400"></canvas>
+                    <div class="game-overlay" id="game-overlay">
+                        <div class="overlay-content">
+                            <h2 id="overlay-title">贪吃蛇游戏</h2>
+                            <p id="overlay-text">点击"开始游戏"按钮开始游戏！</p>
+                            <div class="overlay-controls">
+                                <button id="overlay-start-btn" class="nes-btn is-success">
+                                    <i class="fas fa-play"></i> 开始游戏
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-footer">
+                    <div class="instructions">
+                        <h3><i class="fas fa-info-circle"></i> 游戏说明</h3>
+                        <div class="instruction-grid">
+                            <div class="instruction">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>方向键控制蛇移动</span>
+                            </div>
+                            <div class="instruction">
+                                <i class="fas fa-apple-alt"></i>
+                                <span>吃掉食物增加长度和得分</span>
+                            </div>
+                            <div class="instruction">
+                                <i class="fas fa-skull-crossbones"></i>
+                                <span>避免撞墙或撞到自己</span>
+                            </div>
+                            <div class="instruction">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>每得100分升一级，速度加快</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="speed-control">
+                        <h3><i class="fas fa-tachometer-alt"></i> 速度设置</h3>
+                        <div class="speed-slider-container">
+                            <input type="range" id="speed-slider" min="1" max="20" value="10">
+                            <div class="speed-labels">
+                                <span>慢</span>
+                                <span id="speed-value">中</span>
+                                <span>快</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <div class="panel-section">
+                    <h3><i class="fas fa-chart-line"></i> 游戏统计</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">游戏次数</span>
+                            <span id="games-played" class="stat-value">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">总得分</span>
+                            <span id="total-score" class="stat-value">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">平均得分</span>
+                            <span id="average-score" class="stat-value">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">最长长度</span>
+                            <span id="max-length" class="stat-value">3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-trophy"></i> 成就</h3>
+                    <div class="achievements">
+                        <div class="achievement locked" data-id="first-game">
+                            <i class="fas fa-gamepad"></i>
+                            <span>首次游戏</span>
+                        </div>
+                        <div class="achievement locked" data-id="score-100">
+                            <i class="fas fa-star"></i>
+                            <span>得分100+</span>
+                        </div>
+                        <div class="achievement locked" data-id="score-500">
+                            <i class="fas fa-medal"></i>
+                            <span>得分500+</span>
+                        </div>
+                        <div class="achievement locked" data-id="length-20">
+                            <i class="fas fa-snake"></i>
+                            <span>长度20+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-keyboard"></i> 快捷键</h3>
+                    <div class="shortcuts">
+                        <div class="shortcut">
+                            <kbd>空格</kbd>
+                            <span>开始/暂停</span>
+                        </div>
+                        <div class="shortcut">
+                            <kbd>R</kbd>
+                            <span>重新开始</span>
+                        </div>
+                        <div class="shortcut">
+                            <kbd>↑ ↓ ← →</kbd>
+                            <span>方向控制</span>
+                        </div>
+                        <div class="shortcut">
+                            <kbd>ESC</kbd>
+                            <span>返回菜单</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2023 炫酷贪吃蛇 | 使用 HTML5, CSS3 和 JavaScript 构建</p>
+            <div class="footer-links">
+                <a href="https://github.com" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" id="theme-toggle"><i class="fas fa-moon"></i> 切换主题</a>
+                <a href="#" id="sound-toggle"><i class="fas fa-volume-up"></i> 音效</a>
+            </div>
+        </footer>
+    </div>
+
+    <audio id="eat-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="gameover-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-retro-arcade-game-over-470.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

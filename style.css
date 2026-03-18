@@ -1,0 +1,565 @@
+/* 全局样式 */
+:root {
+    --primary-color: #00ff88;
+    --secondary-color: #0088ff;
+    --accent-color: #ff0088;
+    --dark-color: #0a0a1a;
+    --darker-color: #050510;
+    --light-color: #f0f0ff;
+    --gray-color: #444466;
+    --success-color: #00ff88;
+    --warning-color: #ffaa00;
+    --danger-color: #ff4444;
+    --card-bg: rgba(20, 20, 40, 0.8);
+    --border-color: rgba(0, 255, 136, 0.3);
+    --shadow-color: rgba(0, 255, 136, 0.2);
+    --glow-color: rgba(0, 255, 136, 0.5);
+}
+
+[data-theme="light"] {
+    --primary-color: #0088ff;
+    --secondary-color: #00ff88;
+    --accent-color: #ff0088;
+    --dark-color: #f0f0ff;
+    --darker-color: #e0e0f0;
+    --light-color: #0a0a1a;
+    --gray-color: #8888aa;
+    --card-bg: rgba(240, 240, 255, 0.9);
+    --border-color: rgba(0, 136, 255, 0.3);
+    --shadow-color: rgba(0, 136, 255, 0.2);
+    --glow-color: rgba(0, 136, 255, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(135deg, var(--darker-color), var(--dark-color));
+    color: var(--light-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部样式 */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 30px var(--shadow-color);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--glow-color), transparent);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--glow-color);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    opacity: 0.9;
+}
+
+/* 主内容区域 */
+main {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 1024px) {
+    main {
+        flex-direction: column;
+    }
+}
+
+/* 游戏区域 */
+.game-area {
+    flex: 3;
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 25px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 20px var(--shadow-color);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.score-board {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.score-item {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px 25px;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    min-width: 120px;
+    transition: all 0.3s ease;
+}
+
+.score-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px var(--shadow-color);
+}
+
+.score-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.score-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--glow-color);
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+}
+
+.nes-btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    padding: 12px 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nes-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* 游戏画布 */
+.game-container {
+    position: relative;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 3px solid var(--border-color);
+    background: #000;
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    background: linear-gradient(45deg, #001122, #002244);
+    image-rendering: pixelated;
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 40px;
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 2px solid var(--border-color);
+    max-width: 500px;
+    width: 90%;
+}
+
+#overlay-title {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px var(--glow-color);
+}
+
+#overlay-text {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: var(--light-color);
+    line-height: 1.6;
+}
+
+/* 游戏页脚 */
+.game-footer {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+@media (max-width: 768px) {
+    .game-footer {
+        grid-template-columns: 1fr;
+    }
+}
+
+.instructions h3, .speed-control h3 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instruction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+@media (max-width: 480px) {
+    .instruction-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.instruction {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.instruction:hover {
+    transform: translateX(5px);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.instruction i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    width: 30px;
+    text-align: center;
+}
+
+.speed-slider-container {
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+}
+
+#speed-slider {
+    width: 100%;
+    height: 20px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 10px;
+}
+
+#speed-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--light-color);
+    border: 3px solid var(--primary-color);
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--glow-color);
+}
+
+.speed-labels {
+    display: flex;
+    justify-content: space-between;
+    color: var(--light-color);
+    font-size: 0.9rem;
+}
+
+#speed-value {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* 侧边栏 */
+.side-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.panel-section {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 25px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 15px var(--shadow-color);
+}
+
+.panel-section h3 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stats, .shortcuts {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.stat, .shortcut {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.stat:hover, .shortcut:hover {
+    transform: translateX(5px);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.stat-label {
+    color: var(--light-color);
+    font-size: 0.9rem;
+}
+
+.stat-value {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.shortcut kbd {
+    background: var(--dark-color);
+    color: var(--primary-color);
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+}
+
+/* 成就系统 */
+.achievements {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.achievement {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    border: 1px solid var(--gray-color);
+    text-align: center;
+    transition: all 0.3s ease;
+    opacity: 0.6;
+}
+
+.achievement.unlocked {
+    border-color: var(--primary-color);
+    background: rgba(0, 255, 136, 0.1);
+    opacity: 1;
+    box-shadow: 0 0 10px var(--shadow-color);
+}
+
+.achievement.unlocked i {
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--glow-color);
+}
+
+.achievement i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--gray-color);
+}
+
+.achievement span {
+    font-size: 0.9rem;
+    color: var(--light-color);
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 2px solid var(--border-color);
+    margin-top: 20px;
+}
+
+footer p {
+    color: var(--light-color);
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .score-item {
+        min-width: 100px;
+        padding: 12px 20px;
+    }
+
+    .score-value {
+        font-size: 1.5rem;
+    }
+
+    .nes-btn {
+        font-size: 0.7rem;
+        padding: 10px 15px;
+    }
+
+    #overlay-title {
+        font-size: 1.8rem;
+    }
+
+    .game-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controls {
+        justify-content: center;
+    }
+}
+
+/* 动画效果 */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.5s ease;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--darker-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
